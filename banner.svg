@@ -1,0 +1,131 @@
+<svg fill="none" viewBox="0 0 900 260" width="900" height="260" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    
+    <radialGradient id="centerGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.18" />
+      <stop offset="65%" stop-color="#1d4ed8" stop-opacity="0.05" />
+      <stop offset="100%" stop-color="#0f0e17" stop-opacity="0" />
+    </radialGradient>
+
+    <linearGradient id="textGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f8fafc" />
+      <stop offset="50%" stop-color="#bae6fd" />
+      <stop offset="100%" stop-color="#38bdf8" />
+    </linearGradient>
+
+    <linearGradient id="lineGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0" />
+      <stop offset="50%" stop-color="#38bdf8" stop-opacity="0.9" />
+      <stop offset="100%" stop-color="#818cf8" stop-opacity="0" />
+    </linearGradient>
+
+    
+    <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#1e293b" stroke-width="0.6" stroke-opacity="0.45" />
+    </pattern>
+
+    
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="4" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+  </defs>
+
+  <style>
+    .pulse-line {
+      stroke-dasharray: 12 180;
+      animation: flow 3.6s linear infinite;
+    }
+    .pulse-line-slow {
+      stroke-dasharray: 10 210;
+      animation: flow 5.2s linear infinite reverse;
+    }
+    .node {
+      animation: breathe 2.8s ease-in-out infinite;
+    }
+    .node-delay {
+      animation: breathe 2.8s ease-in-out 1.4s infinite;
+    }
+    .cursor {
+      animation: blink 1s step-end infinite;
+    }
+    @keyframes flow {
+      0% { stroke-dashoffset: 220; }
+      100% { stroke-dashoffset: 0; }
+    }
+    @keyframes breathe {
+      0%, 100% { opacity: 0.35; }
+      50% { opacity: 1; }
+    }
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+  </style>
+
+  
+  <rect width="900" height="260" rx="16" fill="#0f0e17" />
+  <rect width="900" height="260" rx="16" fill="url(#grid)" />
+  <ellipse cx="450" cy="130" rx="340" ry="110" fill="url(#centerGlow)" />
+  <rect x="1" y="1" width="898" height="258" rx="15" stroke="#1e293b" stroke-width="1.5" />
+
+  
+  <g stroke="#1e293b" stroke-width="1.2">
+    <path d="M 40 60 L 130 95 L 210 70" />
+    <path d="M 55 195 L 130 95 L 180 175 L 250 150" />
+    <path d="M 40 130 L 180 175" />
+  </g>
+  
+  <g stroke="url(#lineGrad)" stroke-width="2" stroke-linecap="round">
+    <path class="pulse-line" d="M 40 60 L 130 95 L 210 70" />
+    <path class="pulse-line-slow" d="M 55 195 L 130 95 L 180 175 L 250 150" />
+  </g>
+
+  
+  <g stroke="#1e293b" stroke-width="1.2">
+    <path d="M 860 65 L 770 100 L 690 75" />
+    <path d="M 845 195 L 770 100 L 720 175 L 650 150" />
+    <path d="M 860 135 L 720 175" />
+  </g>
+  
+  <g stroke="url(#lineGrad)" stroke-width="2" stroke-linecap="round">
+    <path class="pulse-line-slow" d="M 860 65 L 770 100 L 690 75" />
+    <path class="pulse-line" d="M 845 195 L 770 100 L 720 175 L 650 150" />
+  </g>
+
+  
+  <g fill="#38bdf8" filter="url(#glow)">
+    <circle class="node" cx="40" cy="60" r="3" />
+    <circle class="node-delay" cx="130" cy="95" r="4" />
+    <circle class="node" cx="210" cy="70" r="3" />
+    <circle class="node-delay" cx="180" cy="175" r="3.5" />
+    <circle class="node" cx="55" cy="195" r="2.5" />
+    <circle class="node-delay" cx="860" cy="65" r="3" />
+    <circle class="node" cx="770" cy="100" r="4" />
+    <circle class="node-delay" cx="690" cy="75" r="3" />
+    <circle class="node" cx="720" cy="175" r="3.5" />
+    <circle class="node-delay" cx="845" cy="195" r="2.5" />
+  </g>
+
+  
+  <text x="450" y="76" text-anchor="middle" fill="#38bdf8" font-family="&#39;Consolas&#39;, &#39;Courier New&#39;, monospace" font-size="12" letter-spacing="3.5">
+    // SYSTEM.BOOT :: FIRST_PRINCIPLES_ENGINE
+  </text>
+
+  
+  <text x="450" y="142" text-anchor="middle" fill="url(#textGrad)" filter="url(#glow)" font-family="&#39;Segoe UI&#39;, system-ui, -apple-system, sans-serif" font-size="48" font-weight="800" letter-spacing="4">
+    CURIOSITY FUELS AI
+  </text>
+
+  
+  <text x="444" y="188" text-anchor="middle" fill="#94a3b8" font-family="&#39;Consolas&#39;, &#39;Courier New&#39;, monospace" font-size="14" letter-spacing="1.2">
+    System Architecture  •  Local AI Models  •  Open-Source Builds
+  </text>
+  <rect class="cursor" x="708" y="176" width="8" height="15" fill="#38bdf8" />
+
+  
+  <path d="M 16 32 L 16 16 L 32 16" stroke="#38bdf8" stroke-width="1.5" stroke-opacity="0.6" />
+  <path d="M 884 32 L 884 16 L 868 16" stroke="#38bdf8" stroke-width="1.5" stroke-opacity="0.6" />
+  <path d="M 16 228 L 16 244 L 32 244" stroke="#38bdf8" stroke-width="1.5" stroke-opacity="0.6" />
+  <path d="M 884 228 L 884 244 L 868 244" stroke="#38bdf8" stroke-width="1.5" stroke-opacity="0.6" />
+</svg>
